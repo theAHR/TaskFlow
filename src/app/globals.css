@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 98%;
+    --foreground: 220 20% 22%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 22%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 22%;
+    --primary: 220 65% 78%;
+    --primary-foreground: 220 45% 30%;
+    --secondary: 260 40% 92%;
+    --secondary-foreground: 260 30% 32%;
+    --muted: 220 25% 94%;
+    --muted-foreground: 220 12% 46%;
+    --accent: 200 55% 90%;
+    --accent-foreground: 200 40% 30%;
+    --destructive: 350 65% 85%;
+    --destructive-foreground: 350 45% 32%;
+    --border: 220 20% 90%;
+    --input: 220 20% 90%;
+    --ring: 220 50% 72%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 22%;
+    --sidebar-primary: 220 65% 78%;
+    --sidebar-primary-foreground: 220 45% 30%;
+    --sidebar-accent: 220 55% 94%;
+    --sidebar-accent-foreground: 220 45% 30%;
+    --sidebar-border: 220 20% 90%;
+    --sidebar-ring: 220 50% 72%;
+  }
+
+  .dark {
+    --background: 220 18% 11%;
+    --foreground: 220 20% 95%;
+    --card: 220 16% 14%;
+    --card-foreground: 220 20% 95%;
+    --popover: 220 16% 14%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 220 45% 65%;
+    --primary-foreground: 220 25% 12%;
+    --secondary: 260 25% 22%;
+    --secondary-foreground: 260 30% 88%;
+    --muted: 220 14% 20%;
+    --muted-foreground: 220 12% 62%;
+    --accent: 200 30% 22%;
+    --accent-foreground: 200 45% 85%;
+    --destructive: 350 40% 55%;
+    --destructive-foreground: 350 20% 95%;
+    --border: 220 14% 24%;
+    --input: 220 14% 24%;
+    --ring: 220 45% 55%;
+    --sidebar-background: 220 16% 14%;
+    --sidebar-foreground: 220 20% 95%;
+    --sidebar-primary: 220 45% 65%;
+    --sidebar-primary-foreground: 220 25% 12%;
+    --sidebar-accent: 220 25% 20%;
+    --sidebar-accent-foreground: 220 45% 85%;
+    --sidebar-border: 220 14% 24%;
+    --sidebar-ring: 220 45% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .elevation-1 {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .elevation-2 {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+  .elevation-3 {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+  .dark .elevation-1 {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  .dark .elevation-2 {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .dark .elevation-3 {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+[dir="rtl"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[dir="rtl"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+[dir="rtl"] ::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+.kanban-card-dragging {
+  opacity: 0.7;
+}
+.kanban-column-over {
+  background: hsl(var(--accent));
+}
